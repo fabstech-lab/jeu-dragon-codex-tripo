@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Braise • La cour du château</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-state="menu">
+    <canvas id="game" aria-label="Cour du château"></canvas>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="cup" viewBox="0 0 24 24">
+          <path
+            d="M7 5H3Q3 12 9 12M17 5H21Q21 12 15 12M12 14V19M8 21H16"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <path fill="currentColor" d="M6 3H18V8C18 18 6 18 6 8ZM10 18H14L16 21H8Z" />
+        </symbol>
+        <symbol id="vol" viewBox="0 0 24 24">
+          <path
+            d="M2 9H6L12 4V20L6 15H2Z"
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M15.5 8Q19 12 15.5 16M19 5Q25 12 19 19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor" />
+          <path
+            d="M16 9L22 15M22 9L16 15"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path
+            d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path
+            d="M6 5H10V19H6ZM14 5H18V19H14Z"
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z" fill="currentColor" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="hud">
+      <div class="badge" id="record">
+        <svg><use href="#cup" /></svg>Record <b id="best">0</b>
+      </div>
+      <div class="badge" id="score">Score <b id="points">0</b></div>
+      <div id="clock" class="badge">1:00</div>
+      <div class="tools">
+        <a id="inspect" class="badge" href="./inspection.html" aria-label="Inspecter les dragons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6M10 7v6M7 10h6" />
+          </svg>
+          <span>Inspecter</span>
+        </a>
+        <button id="audio" aria-label="Couper le son" title="Couper le son">
+          <svg><use href="#vol" /></svg>
+        </button>
+        <button id="fullscreen" aria-label="Plein écran" title="Plein écran">
+          <svg><use href="#expand" /></svg>
+        </button>
+        <button id="hold" aria-label="Pause" title="Pause (Échap)">
+          <svg><use href="#pause" /></svg>
+        </button>
+      </div>
+    </div>
+    <h1 aria-label="Braise">
+      <svg viewBox="0 0 620 202" aria-hidden="true">
+        <defs>
+          <linearGradient id="fire" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff495" />
+            <stop offset=".47" stop-color="#ffce39" />
+            <stop offset="1" stop-color="#ff7714" />
+          </linearGradient>
+          <path id="arc" d="M20 171 Q310 105 600 171" />
+          <text id="word">
+            <textPath href="#arc" startOffset="50%" text-anchor="middle">BRAISE</textPath>
+          </text>
+          <path id="spark" d="M0 -21 Q3 -3 13 0 Q3 2 0 21 Q-3 3 -13 0 Q-3 -3 0 -21" />
+        </defs>
+        <g stroke-linejoin="round" stroke="#382036">
+          <use href="#word" stroke-width="22" transform="translate(0 10)" />
+          <use href="#word" stroke-width="22" />
+          <use
+            href="#word"
+            stroke="#b53a19"
+            stroke-width="6"
+            fill="#db4719"
+            transform="translate(0 5)"
+          />
+          <use href="#word" stroke="#fff4a8" stroke-width="5" fill="#fff4a8" />
+          <use href="#word" fill="url(#fire)" stroke="none" transform="translate(0 2)" />
+        </g>
+        <g fill="#fff49c" stroke="#ff9e1d" stroke-width="3">
+          <use href="#spark" transform="translate(46 51) rotate(-17)" />
+          <use href="#spark" transform="translate(574 43) rotate(12)" />
+          <use href="#spark" transform="translate(599 73) scale(.5)" />
+        </g>
+      </svg>
+    </h1>
+    <div id="shade"></div>
+    <section id="summary" aria-live="polite">
+      <h2></h2>
+      <div id="result">
+        <strong></strong>
+        <div id="stats"></div>
+      </div>
+      <div id="rules">Cristal +10 &nbsp;·&nbsp; Chevalier +25 &nbsp;·&nbsp; Capture −20</div>
+    </section>
+    <div id="actions">
+      <button id="start">
+        <svg><use href="#play" /></svg><span>Jouer</span>
+      </button>
+      <div id="hints" class="badge">
+        <div><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span>Voler</span></div>
+        <i></i>
+        <div><kbd>Espace</kbd><span>Cracher du feu</span></div>
+      </div>
+      <div id="phone" class="badge">Glisse pour voler &nbsp;·&nbsp; 🔥 pour tirer</div>
+    </div>
+    <div id="touch">
+      <div id="pad"><div></div></div>
+      <button id="flame" aria-label="Cracher du feu">🔥</button>
+    </div>
+    <div id="effects"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Braise • Inspection des dragons</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>" />
+    <link rel="stylesheet" href="/src/inspection.css" />
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true">
+      <symbol id="mesh" viewBox="0 0 24 24">
+        <path d="M12 2 2 20h20L12 2Zm0 0v12L2 20m20 0-10-6" />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10" />
+      </symbol>
+    </svg>
+    <header>
+      <a href="./" aria-label="Retour au menu">
+        <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+        <span>Menu</span>
+      </a>
+      <h1>
+        <svg viewBox="0 0 32 40" fill="none" stroke="none">
+          <path fill="#ff7836" d="M14 1c1 10-10 14-7 22-3-1-4-5-4-7C-4 30 5 39 16 39c15 0 21-16 9-28 1 5 0 7-2 8C25 11 19 4 14 1Z"/>
+          <path fill="#ffda54" d="M15 16c2 6-7 10-6 16 1 9 15 9 15-1 0-4-2-6-3-7 0 3-1 4-2 4 1-5-1-9-4-12Z"/>
+        </svg>
+        Inspection<span> des dragons</span>
+      </h1>
+      <div id="modes" class="switch" role="group" aria-label="Rendu des deux dragons">
+        <button data-mode="white" aria-pressed="true">
+          <svg viewBox="0 0 24 24" stroke="none">
+            <defs>
+              <radialGradient id="ball" cx=".32" cy=".25" r=".78">
+                <stop offset=".25" stop-color="white" />
+                <stop offset=".78" stop-color="#ddddea" />
+                <stop offset="1" stop-color="#928eaa" />
+              </radialGradient>
+            </defs>
+            <circle cx="12" cy="12" r="10" fill="url(#ball)" stroke="#433149" stroke-width="1.25" />
+          </svg>
+          Blanc
+        </button>
+        <button data-mode="wire" aria-pressed="false">
+          <svg><use href="#mesh" /></svg> Filaire
+        </button>
+        <button data-mode="texture" aria-pressed="false" disabled title="Textures indisponibles pour ces modèles">
+          <svg><use href="#cube" /></svg> Texturé
+          <svg class="lock" viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 1 1 8 0v3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section aria-label="Vue de gauche">
+        <div class="label">
+          <div class="version"><select aria-label="Modèle de gauche" disabled></select></div>
+          <span><svg><use href="#mesh" /></svg><span class="faces">…</span> triangles</span>
+        </div>
+        <div class="view"></div>
+        <div class="topology" hidden>9 641 quads · 3 806 triangles</div>
+        <div class="playback" hidden>
+          <select aria-label="Animation de gauche"></select>
+          <button type="button">Pause</button>
+        </div>
+      </section>
+      <section aria-label="Vue de droite">
+        <div class="label">
+          <div class="version"><select aria-label="Modèle de droite" disabled></select></div>
+          <span><svg><use href="#mesh" /></svg><span class="faces">…</span> triangles</span>
+        </div>
+        <div class="view"></div>
+        <div class="topology" hidden>9 641 quads · 3 806 triangles</div>
+        <div class="playback" hidden>
+          <select aria-label="Animation de droite"></select>
+          <button type="button">Pause</button>
+        </div>
+      </section>
+      <canvas aria-label="Comparaison 3D des dragons" aria-describedby="help"></canvas>
+      <div id="link" title="Caméra et zoom synchronisés" aria-label="Vues synchronisées">
+        <svg viewBox="0 0 24 24">
+          <path d="M10 15H7a5 5 0 0 1 0-10h3M14 5h3a5 5 0 0 1 0 10h-3M7 10h10" transform="translate(0 2)" />
+        </svg>
+      </div>
+      <div id="delta" hidden aria-live="polite"></div>
+      <div id="status" role="status">Chargement des dragons…</div>
+    </main>
+
+    <footer>
+      <div class="controls">
+        <div id="views" class="switch" role="group" aria-label="Cadrage simultané">
+          <button data-view="full" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5" /></svg>
+            Vue entière
+          </button>
+          <button data-view="head" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="m4 10-2-7 6 3a10 10 0 0 1 8 0l6-3-2 7v4l-3 3M4 10v4l3 3M7 11l1 1m9-1-1 1" />
+              <rect x="6" y="14" width="12" height="7" rx="3" /><path d="M10 17h.1m3.9 0h.1"/>
+            </svg>
+            Tête
+          </button>
+          <button data-view="horns" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 20C3 20 1 11 4 3c0 6 3 10 7 11l-1 6Zm4 0c7 0 9-9 6-17 0 6-3 10-7 11l1 6Z" />
+            </svg>
+            Cornes
+          </button>
+          <button data-view="claws" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke-width=".8">
+              <path d="M8 3Q4 10 2 20 3 9 5 4Zm6 0Q9 12 7 22 8 9 11 4Zm6 1q-4 7-7 16 1-10 4-15Z"/>
+            </svg>
+            Griffes
+          </button>
+        </div>
+        <div id="zoom" role="group" aria-label="Zoom synchronisé">
+          <button id="minus" aria-label="Dézoomer">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+          </button>
+          <input type="range" min="0" max="100" step="any" value="0" aria-label="Zoom" />
+          <button id="plus" aria-label="Zoomer">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+          </button>
+          <output>1,0×</output>
+          <button id="reset" title="Réinitialiser la vue" aria-label="Réinitialiser la vue">
+            <svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="help">
+        <span>Glisser pour tourner</span>
+        <span>Molette pour zoomer</span>
+        <span>Clic droit et glisser pour déplacer</span>
+        <span>Un doigt pour tourner · Deux pour zoomer et déplacer</span>
+      </div>
+    </footer>
+    <script type="module" src="/src/inspection.js"></script>
+  </body>
+</html>
